@@ -9,6 +9,7 @@ Scout Master is squarely focused on management activities within a Scout Group.
 We need your help in making ScoutMaster great.
 
 ScoutMaster is built using the following technologies:
+* Eclipse
 * Java
 * Tomcat
 * Vaadin
