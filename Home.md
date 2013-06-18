@@ -1,6 +1,6 @@
-CRM for running a local Boy Scout Group
+CRM for running a local Scout Group
 
-Scout Master is design to allow a local Group Leader and the Group Committee to easly manage a Scout Group.
+Scout Master is design to allow a local Group Leader, Group Council and the Group Committee to easily manage a Scout Group.
 
 Scout Master is NOT a tool to publish a web site, you can use the likes of Drupal to do that.
 
