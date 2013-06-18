@@ -1,1 +1,42 @@
-Welcome to the scoutmaster wiki!
+CRM for running a local Boy Scout Group
+
+Scout Master is design to allow a local Group Leader and the Group Committee to easly manage a Scout Group.
+
+Scout Master is NOT a tool to publish a web site, you can use the likes of Drupal to do that.
+
+Scout Master is squarly focused on management activities within a Scout Group.
+
+We need your help in making ScoutMaster great.
+
+ScoutMaster is built using the following technologies:
+Java
+Tomcat
+Vaadin
+MySQL
+JasperReports (final decision pending).
+
+If you want to get involved clone the repo and start hacking. It would probably be a good idea to drop me a line so we can co-ordinate our efforts.
+
+Things to remember:
+The aim of ScoutMaster is to build a simple to use interface that NON-TECHNICAL end users can utilise.
+We expect ScoutMaster to be used by every individual in a group from the Group Leader down to Youth Members and Parents. Many of these users will be highly non-technical and will receive little or no training so simplicity is essential.
+
+The aim of version one of Scout Master is the following:
+
+Version 1.0 Allow the creation of a Contact database that hold member, leader, volenteer and prospect information.
+
+Provide email/sms tools to allow a leader to simply and easily communicate with their Patrol and the Patrol's parents. The aim is to allow a leader to send to a group of users. The intent is to use a flexible 'tag' system that allows a member to have multiple tags and then for a leader to select a tag or set of tags to send an email and/or sms message.
+
+Log activities (such as sending an email or sms)
+
+Schedule the transmission of email/sms messages
+
+Create an publish event activities as a calendar including meeting times and places.
+
+Version 2.0 Track membership and activity payments, including raising invoices, credit notes and reciepts.
+
+Create events and invite participants to those events.
+
+Track youth member badge progress
+
+Version 3.0 Provide a tablet based interface to allow attendence records to be kept and for simple access to a member's badge progress.
