@@ -36,19 +36,24 @@ There is a question as to whether we should allow a member to belong to muliple 
 Relationships map contacts to a household and to each other.
 Relationships are displayed under a tab on the contact page as well as under a tab on the household page.
 The system will support an extensible set of relationships. The following have been identified for inclusion in the base system:
-Case Coordinator of - Case Coordinator
-Parent of - Child of
-Gardian of - Ward of
-Sibling of - Sibling of
-Grandparent of - Grandchild of
-Head of Household for - Head of Household is
-Household Member of - Household Member is
-Step Parent of - Step Child of
-Spouse of - Spouse of
-Within our catchment - In our catchment (used for tracking schools)
+* Case Coordinator of - Case Coordinator
+* Parent of - Child of
+* Gardian of - Ward of
+* Sibling of - Sibling of
+* Grandparent of - Grandchild of
+* Head of Household for - Head of Household is
+* Household Member of - Household Member is
+* Step Parent of - Step Child of
+* Spouse of - Spouse of
+* Within our catchment - In our catchment (used for tracking schools)
 
 # Email/SMS broadcasts
-    Provide email/sms tools to allow a leader to simply and easily communicate with their Patrol and the Patrol's parents. The aim is to allow a leader to send to a group of users. The intent is to use a flexible 'tag' system that allows a member to have multiple tags and then for a leader to select a tag or set of tags to send an email and/or sms message.
+Provide email/sms tools to allow a leader to simply and easily communicate with their Patrol and the Patrol's parents. The aim is to allow a leader to send to a group of Contacts. The intent is to use a flexible 'tag' system that allows a member to have multiple tags and then for a leader to select a tag or set of tags to send an email and/or sms message.
+The contact will have a set of flags indicating their preferred method of receiving communications.
+
+# Schools
+Have the ability to track schools within the Group's catchment area (schools within easy driving distance).
+
 
 # Activity Logging
     Log activities (such as sending an email or sms)
