@@ -21,7 +21,7 @@ ScoutMaster is built using the following technologies:
 Contributing
 If you want to get involved clone the repo and start hacking.
 
-You should read the contributing page for details on the standards for commit code.
+You should read the [Contributing](Contributing) page for details on the standards for commit code.
 
 Things to remember:
 The aim of ScoutMaster is to build a simple to use interface that NON-TECHNICAL end users can utilize.
