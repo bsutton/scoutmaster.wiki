@@ -37,6 +37,8 @@ At this point I see the road map as follows:
 * Create an publish event activities as a calendar including meeting times and places.
 * Track households and relationships with contacts within the household.
 
+Details: [Version 1.0 details](wiki/version 1.0)
+
 # Version 2.0
 * Track membership and activity payments, including raising invoices, credit notes and receipts.
 * Create events and invite participants to those events.
