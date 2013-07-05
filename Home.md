@@ -13,7 +13,9 @@ ScoutMaster is built using the following technologies:
 * Java 7
 * Tomcat 7
 * Vaadin 7
-* Hibernate/MySQL 5.5.31
+* EclipseLink (ORM)
+* MySQL 5.5.31
+* Liquibase - schema management
 * JasperReports (final decision pending).
 
 
