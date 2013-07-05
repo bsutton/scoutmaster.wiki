@@ -18,8 +18,9 @@ ScoutMaster is built using the following technologies:
 * Liquibase - schema management
 * JasperReports (final decision pending).
 
-
-If you want to get involved clone the repo and start hacking. It would probably be a good idea to drop me a line so we can co-ordinate our efforts.
+Contributing
+If you want to get involved clone the repo and start hacking.
+You should read the [contributing] page for details on the standards for commit code.
 
 Things to remember:
 The aim of ScoutMaster is to build a simple to use interface that NON-TECHNICAL end users can utilize.
