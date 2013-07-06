@@ -27,3 +27,7 @@ When committing code it MUST be free of any warnings
 
 TODO: detail the warning levels to be set in eclipse)
 
+# Debugging
+To debug/run Scoutmaster you need to setup a Maven goal in eclipse. The required goal is: tomcat:run
+
+
