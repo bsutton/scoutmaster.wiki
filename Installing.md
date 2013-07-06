@@ -1,6 +1,7 @@
 To install scoutmaster under ubuntu you need to install the following packages:
 
 sudo apt-get install tomcat7
+
 sudo apt-get install mysql
 
 Database
