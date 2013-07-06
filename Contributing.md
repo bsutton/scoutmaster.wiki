@@ -29,5 +29,6 @@ TODO: detail the warning levels to be set in eclipse)
 
 # Debugging
 To debug/run Scoutmaster you need to setup a Maven goal in eclipse. The required goal is: tomcat:run
-
+Once tomcat is running you can access the website with the following url:
+http://localhost:8080/scoutmaster/
 
