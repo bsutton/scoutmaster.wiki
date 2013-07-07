@@ -16,4 +16,7 @@ You now need to create the scout master database.
 mysql -u root -p
 create database scoutmaster;
 
+If you are looking to run the unit tests then you also need to create a second database.
+create database scoutmaster-test;
+
 # deploy the war
