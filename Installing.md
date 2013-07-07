@@ -12,11 +12,15 @@ Let eclipse download and install Tomcat for you.
 sudo apt-get install mysql
 
 Database
+
 You now need to create the scout master database.
+
 mysql -u root -p
+
 create database scoutmaster;
 
 If you are looking to run the unit tests then you also need to create a second database.
-create database scoutmaster-test;
+
+create database scoutmastertest;
 
 # deploy the war
