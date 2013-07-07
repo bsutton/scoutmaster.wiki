@@ -1,6 +1,13 @@
 To install scoutmaster under ubuntu you need to install the following packages:
+You need to start by downloading eclipse from:
+http://www.eclipse.org/downloads/packages/eclipse-ide-java-ee-developers/keplerr
 
-sudo apt-get install tomcat7
+Select the 32 bit or 64 bit version as appropriate for you dev environment.
+
+From within eclipse open the Server view. 
+
+Select the Apache Tomcat 7 runtime.
+Let eclipse download and install Tomcat for you.
 
 sudo apt-get install mysql
 
