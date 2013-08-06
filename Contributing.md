@@ -32,3 +32,11 @@ To debug/run Scoutmaster you need to setup a Maven goal in eclipse. The required
 Once tomcat is running you can access the website with the following url:
 http://localhost:8080/scoutmaster/
 
+liquibase
+
+we are using liquibase to manage database upgrades. each time the application starts liquibase runs and checks the databases version and if necessary runs the required up grade scripts.
+upgrade scripts are written in xml and are stored in the src/main/resource/liquibase directory. each new version must be stored in its own file with a reverence added to the master file. 
+
+#entities
+for each database table you need to create an entity
+
