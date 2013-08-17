@@ -112,8 +112,9 @@ Start tomcat
 edit the in /var/lib/tomcat7/webapps/scoutmaster/WEB-INF/classes/META-INF
     vi context.xml
 
-replace the files contents with:<?xml version="1.0" encoding="UTF-8"?>
+replace the files contents with:
 
+    <?xml version="1.0" encoding="UTF-8"?>
     <Context antiJARLocking="true" path="/scoutmaster">
         <Resource auth="Container" 
                 driverClassName="com.mysql.jdbc.Driver" 
