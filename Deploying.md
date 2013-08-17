@@ -111,31 +111,6 @@ Copy the scoutmaster war file to tomcat web apps directory:
 #Configure JNDI
 Scoutmaster use a JNDI database connector which needs to be configured:
 
-Hmm. Still working out the correct way of doing this. Option 2 doesn't work unless you copy the mysql connector jar to the tomcat7/lib directory but I suspect that Option 1 will require you to reconfigure jndi each time you update the war. For the moment we are going with option 1.
-Option 1
-Start tomcat
-    sudo service tomcat7 start
-
-edit the in /var/lib/tomcat7/webapps/scoutmaster/WEB-INF/classes/META-INF
-    vi context.xml
-
-replace the files contents with:
-
-    <?xml version="1.0" encoding="UTF-8"?>
-    <Context antiJARLocking="true" path="/scoutmaster">
-        <Resource auth="Container" 
-                driverClassName="com.mysql.jdbc.Driver" 
-                maxActive="40" maxIdle="4" 
-                name="jdbc/scoutmaster-ds" 
-                username="<dbusername>"
-                password="<dbpassword>" 
-                type="javax.sql.DataSource" 
-                url="jdbc:mysql://localhost/scoutmaster?sessionVariables=storage_engine=InnoDB" 
-                />
-    <!--ResourceLink name="jdbc/scoutmaster-ds" global="jdbc/scoutmaster-ds" type="javax.sql.DataSource" /-->
-    </Context>
-
-Option 2
 edit /var/lib/tomcat7/conf/server.xml 
 Search for the section 
      <GlobalNamingResources>
@@ -151,6 +126,9 @@ Now add the following lines:
                 type="javax.sql.DataSource" 
                 url="jdbc:mysql://localhost/scoutmaster?sessionVariables=storage_engine=InnoDB" 
                 />
+
+As we are using a global JNDI resource tomcat needs access to the mysql jar so copy it from the (now expanded) scoutmaster war by:
+cp /var/lib/tomcat7/webapps/scoutmaster/WEB-INF/lib/mysql-connector-java-5.1.21.jar /usr/share/tomcat7/lib
 
 #Restart tomcat
     sudo service tomcat7 restart
