@@ -3,14 +3,15 @@ This page describes how to deploy scoutmaster to a Ununtu server
 Start by selecting a database username and password. We will use these in the rest of the document.
 The database username will be referenced as <dbusername> and the password as <dbpassword>
 
-Start by installing tomcat
+#Next install tomcat7
 
     sudo apt-get install tomcat7 tomcat7-admin
 
-Install mysql
+#Install mysql
 
     sudo apt-get install mysql-server
 
+#create a database
 Start the mysql cli and create a database for scoutmaster
 
     mysql -u root -p
@@ -23,13 +24,14 @@ Now grant the users unlimited access to the scoutmaster db.
     grant all on scoutmaster.* to `<dbusername>`@`localhost`;
     flush privileges;
 
-install apache 2
+#install apache 2
 
     sudo apt-get install apache2
 
-Enable the apache proxy
+#Enable the apache proxy
     sudo a2enmod proxy
 
+#Configure apache
 Create an apache configuration for scoutmaster
 
 vi /etc/apache2/sites-available/scoutmaster
@@ -83,6 +85,7 @@ vi /etc/apache2/sites-available/scoutmaster
     </VirtualHost>
 
 
+#Enable AJP
 Enable AJP for tomcat
 edit /var/lib/tomcat7/conf/server.xml and check AJP is enabled (about line 94).
 
@@ -101,7 +104,7 @@ Copy the scoutmaster war file to tomcat web apps directory:
 
     sudo cp ~/scoutmaster.war /var/lib/tomcat7/webapps
 
-Configure JNDI
+#Configure JNDI
 Scoutmaster use a JNDI database connector which needs to be configured:
 
 Hmm. Still working out the correct way of doing this. Option 2 doesn't work unless you copy the mysql connector jar to the tomcat7/lib directory but I suspect that Option 1 will require you to reconfigure jndi each time you update the war. For the moment we are going with option 1.
@@ -128,8 +131,7 @@ replace the files contents with:
     <!--ResourceLink name="jdbc/scoutmaster-ds" global="jdbc/scoutmaster-ds" type="javax.sql.DataSource" /-->
     </Context>
 
-
-
+Option 2
 edit /var/lib/tomcat7/conf/server.xml 
 Search for the section 
      <GlobalNamingResources>
@@ -146,12 +148,22 @@ Now add the following lines:
                 url="jdbc:mysql://localhost/scoutmaster?sessionVariables=storage_engine=InnoDB" 
                 />
 
-Restart tomcat
+#Restart tomcat
     sudo service tomcat7 restart
 
-Restart Apache
+#Restart Apache
     sudo service apache2 restart
+#Login
+You should now be able to login to scoutmaster at:
 
+https://<hostname>
+
+Scoutmaster ships with a default admin account:
+username: admin
+password: admin
+
+As soon as you login for the first time you will be forced to change the admin password.
+We recommend that you create a user account under your own name for future administration.
 
 
 
