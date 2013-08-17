@@ -84,6 +84,16 @@ Change these to:
     <!-- Define an AJP 1.3 Connector on port 8009 -->
     <Connector port="8009" protocol="AJP/1.3" redirectPort="8443" />
 
+Copy the scoutmaster war file to tomcat web apps directory:
+
+    sudo cp ~/scoutmaster.war /var/lib/tomcat7/webapps
+
+Restart tomcat
+
+    sudo service tomcat7 restart
+
+Restart Apache
+    sudo service apache2 restart
 
 
 
