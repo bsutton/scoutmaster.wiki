@@ -98,13 +98,6 @@ Copy the scoutmaster war file to tomcat web apps directory:
 
     sudo cp ~/scoutmaster.war /var/lib/tomcat7/webapps
 
-Restart tomcat
-
-    sudo service tomcat7 restart
-
-Restart Apache
-    sudo service apache2 restart
-
 Configure JNDI
 Scoutmaster use a JNDI database connector which needs to be configured:
 
@@ -123,6 +116,11 @@ Now add the following lines:
                 url="jdbc:mysql://localhost/scoutmaster?sessionVariables=storage_engine=InnoDB" 
                 />
 
+Restart tomcat
+    sudo service tomcat7 restart
+
+Restart Apache
+    sudo service apache2 restart
 
 
 
