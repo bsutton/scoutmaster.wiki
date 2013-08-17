@@ -111,8 +111,10 @@ Start tomcat
 
 edit the in /var/lib/tomcat7/webapps/scoutmaster/WEB-INF/classes/META-INF
     vi context.xml
+
 replace the files contents with:<?xml version="1.0" encoding="UTF-8"?>
-<Context antiJARLocking="true" path="/scoutmaster">
+
+    <Context antiJARLocking="true" path="/scoutmaster">
         <Resource auth="Container" 
                 driverClassName="com.mysql.jdbc.Driver" 
                 maxActive="40" maxIdle="4" 
@@ -123,13 +125,14 @@ replace the files contents with:<?xml version="1.0" encoding="UTF-8"?>
                 url="jdbc:mysql://localhost/scoutmaster?sessionVariables=storage_engine=InnoDB" 
                 />
     <!--ResourceLink name="jdbc/scoutmaster-ds" global="jdbc/scoutmaster-ds" type="javax.sql.DataSource" /-->
-</Context>
+    </Context>
 
 
 
 edit /var/lib/tomcat7/conf/server.xml 
 Search for the section 
      <GlobalNamingResources>
+
 Now add the following lines:
 
     <Resource auth="Container" 
