@@ -13,8 +13,15 @@ Install mysql
 
 Start the mysql cli and create a database for scoutmaster
 
-    mysql -u <dbusername> -p
+    mysql -u root -p
     create database scoutmaster;
+
+Whilst in the mysql command line create a new user for tomcat to access the db:
+    CREATE USER '<dbusername>'@'localhost' IDENTIFIED BY '<dbpassword>';
+
+Now grant the users unlimited access to the scoutmaster db.
+    grant all on scoutmaster.* to `<dbusername>`@`localhost`;
+    flush privileges;
 
 install apache 2
 
