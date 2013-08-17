@@ -29,7 +29,7 @@ Now grant the users unlimited access to the scoutmaster db.
     sudo apt-get install apache2
 
 #Enable the apache proxy
-    sudo a2enmod proxy
+    sudo a2enmod proxy proxy_ajp
 
 #Configure apache
 Create an apache configuration for scoutmaster
@@ -78,6 +78,10 @@ vi /etc/apache2/sites-available/scoutmaster
     ProxyPreserveHost On
     ProxyPassReverse /scoutmaster ajp://127.0.0.1:8009/scoutmaster
     ProxyPass /scoutmaster ajp://127.0.0.1:8009/scoutmaster
+    
+    RewriteEngine On
+        RewriteRule ^$          /scoutmaster/    [R]
+        RewriteRule ^/$         /scoutmaster/    [R]
     <Location />
         Order Allow,Deny
         Allow from AlL
