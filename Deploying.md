@@ -80,6 +80,7 @@ You should see lines similar to:
     <Connector port="8009" protocol="AJP/1.3" redirectPort="8443" />
     -->
 Change these to:
+
     <!-- Define an AJP 1.3 Connector on port 8009 -->
     <Connector port="8009" protocol="AJP/1.3" redirectPort="8443" />
 
