@@ -3,7 +3,7 @@ This page describes how to deploy scoutmaster to a Ununtu server
 Start by selecting a database username and password. We will use these in the rest of the document.
 The database username will be referenced as <dbusername> and the password as <dbpassword>
 
-#Next install tomcat7
+#install tomcat7
 
     sudo apt-get install tomcat7 tomcat7-admin
 
