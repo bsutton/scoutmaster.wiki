@@ -1,5 +1,8 @@
 This page describes how to deploy scoutmaster to a Ununtu server
 
+Start by selecting a database username and password. We will use these in the rest of the document.
+The database username will be referenced as <dbusername> and the password as <dbpassword>
+
 Start by installing tomcat
 
     sudo apt-get install tomcat7 tomcat7-admin
@@ -10,7 +13,7 @@ Install mysql
 
 Start the mysql cli and create a database for scoutmaster
 
-    mysql -u <username> -p
+    mysql -u <dbusername> -p
     create database scoutmaster;
 
 install apache 2
@@ -94,6 +97,24 @@ Restart tomcat
 
 Restart Apache
     sudo service apache2 restart
+
+Configure JNDI
+Scoutmaster use a JNDI database connector which needs to be configured:
+
+edit /var/lib/tomcat7/conf/server.xml 
+Search for the section 
+     <GlobalNamingResources>
+Now add the following lines:
+
+    <Resource auth="Container" 
+                driverClassName="com.mysql.jdbc.Driver" 
+                maxActive="40" maxIdle="4" 
+                name="jdbc/scoutmaster-ds" 
+                username="<dbusername>"
+                password="<dbpassword>" 
+                type="javax.sql.DataSource" 
+                url="jdbc:mysql://localhost/scoutmaster?sessionVariables=storage_engine=InnoDB" 
+                />
 
 
 
