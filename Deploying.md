@@ -27,6 +27,9 @@ install apache 2
 
     sudo apt-get install apache2
 
+Enable the apache proxy
+    a2enmod proxy
+
 Create an apache configuration for scoutmaster
 
 vi /etc/apache2/sites-available/scoutmaster
