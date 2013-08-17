@@ -12,6 +12,7 @@ JNDI is referenced from two locations in scoutmaster.
 #JPA
 JPA uses the persistence.xml file to access the db. 
 The persistence.xml contains a line:
+
     <non-jta-data-source>java:comp/env/jdbc/scoutmaster-ds</non-jta-data-source>
 
 The key part of this entry is the data source name 'scoutmaster-ds'.
