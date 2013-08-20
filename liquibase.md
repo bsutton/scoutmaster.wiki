@@ -14,6 +14,10 @@ Change the eclipselink-ddl-genration to 'drop-and-create'
 
 <property name="eclipselink.ddl-generation" value="drop-and-create-tables" />
 
+Launch Scoutmaster and EclipseLink will regenerate the db from the Entities.
+
+Shutdown scoutmaster
+
 run maven	
 mvn org.liquibase:liquibase-maven-plugin:generateChangeLog
 
@@ -29,5 +33,5 @@ mysql cli
 drop database scoutmaster;
 create database scoutmaster;
 
-Start scoutmaster and it will populate the new schema.
+Start scoutmaster and it will populate the new schema using the liquibase changesets.
 
