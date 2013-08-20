@@ -7,6 +7,8 @@ mysql cli
 drop database scoutmaster;
 create database scoutmaster;
 
+Disable ScoutMasters ContextListener class as it runs liquibase.
+
 META-INF/persistence.xml
 Change the eclipselink-ddl-genration to 'drop-and-create'
 
@@ -20,6 +22,8 @@ Copy the generated changed set into
 
 revert the persistence.xml property
 <property name="eclipselink.ddl-generation" value="none" />
+
+Revert the ContextListener
 
 mysql cli
 drop database scoutmaster;
