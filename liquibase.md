@@ -7,6 +7,7 @@ You can generate a base changelog from the database by running:
 mysql cli
 
 `drop database scoutmaster;`
+
 `create database scoutmaster;`
 
 
@@ -39,6 +40,7 @@ Revert the ContextListener
 mysql cli
 
 `drop database scoutmaster;`
+
 `create database scoutmaster;`
 
 Start scoutmaster and it will populate the new schema using the liquibase changesets.
