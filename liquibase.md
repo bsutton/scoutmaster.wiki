@@ -5,7 +5,7 @@ Note this is not something that would normally be done. This documentation is ju
 You can generate a base changelog from the database by running:
 
 mysql cli
-[code[
+[code]
 drop database scoutmaster;
 create database scoutmaster;
 [code]
