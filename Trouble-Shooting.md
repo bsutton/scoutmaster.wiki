@@ -24,3 +24,5 @@ Note: the default java keystore password is 'changeit'
 
 `sudo keytool -import -alias scoutmaster-snakeoil -keystore /etc/ssl/certs/java/cacerts  -file /etc/ssl/certs/ssl-cert-snakeoil.pem`
 
+When keytool ask you to trust the certificate enter 'yes'
+After installing the key you MUST restart tomcat for it to pick up the lastest version of the key store.
