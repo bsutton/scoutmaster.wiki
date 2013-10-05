@@ -30,7 +30,7 @@ run maven
 
 Which will generate the following file:
 
-`src/main/resources/liquibase/db.changelog-master.xml`
+`src/main/resources/liquibase/db.changelog-update.xml`
 
 Copy the generated changed set into
 
