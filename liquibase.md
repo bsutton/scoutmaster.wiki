@@ -11,11 +11,12 @@ mysql cli
 `create database scoutmaster;`
 
 
-Disable ScoutMasters ContextListener class as it runs liquibase.
+Disable ScoutMaster's au.org.scoutmaster.application.ContextListener class  in web.xml as it runs liquibase.
 
+Edit the persistence.xml file
 `META-INF/persistence.xml`
 
-Change the eclipselink-ddl-genration to 'drop-and-create'
+Change the eclipselink-ddl-generation to 'drop-and-create'
 
 `<property name="eclipselink.ddl-generation" value="drop-and-create-tables" />`
 
@@ -26,6 +27,10 @@ Shutdown scoutmaster
 run maven	
 
 `mvn org.liquibase:liquibase-maven-plugin:generateChangeLog`
+
+Which will generate the following file:
+
+`src/main/resources/liquibase/db.changelog-master.xml`
 
 Copy the generated changed set into
 
