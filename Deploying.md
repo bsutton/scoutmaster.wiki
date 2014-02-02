@@ -78,8 +78,13 @@ vi /etc/apache2/sites-available/scoutmaster
 
     ProxyRequests Off
     ProxyPreserveHost On
-    ProxyPassReverse /scoutmaster ajp://127.0.0.1:8009/scoutmaster
-    ProxyPass /scoutmaster ajp://127.0.0.1:8009/scoutmaster
+
+    # There is a bug in the apache ajp implementation which means that websockets
+    # don't work with ajp so we are reverting to http
+    #ProxyPassReverse /scoutmaster ajp://127.0.0.1:8009/scoutmaster
+    #ProxyPass /scoutmaster ajp://127.0.0.1:8009/scoutmaster
+    ProxyPassReverse /scoutmaster http://127.0.0.1:8080/scoutmaster
+    ProxyPass /scoutmaster http://127.0.0.1:8080/scoutmaster
     
     RewriteEngine On
         RewriteRule ^$          /scoutmaster/    [R]
