@@ -1,4 +1,4 @@
-This page describes how to deploy scoutmaster to a Ununtu server
+This page describes how to deploy scoutmaster to a Ubuntu server
 
 Start by selecting a database username and password. We will use these in the rest of the document.
 The database username will be referenced as <dbusername> and the password as <dbpassword>
