@@ -97,6 +97,9 @@ vi /etc/apache2/sites-available/scoutmaster
 
 
 #Enable AJP
+
+##Note: as above AJP currently doesn't support websockets so we have reverted to HTTP.
+
 Enable AJP for tomcat
 edit /var/lib/tomcat7/conf/server.xml and check AJP is enabled (about line 94).
 
@@ -123,16 +126,23 @@ Search for the section
      <GlobalNamingResources>
 
 Now add the following lines:
-
-    <Resource auth="Container" 
-                driverClassName="com.mysql.jdbc.Driver" 
-                maxActive="40" maxIdle="4" 
-                name="jdbc/scoutmaster-ds" 
+Note: the eviction runs is important as after 8 hours idle mysql will terminated connections. The eviction runs keeps the connections fresh and stops mysql from terminating connections.
+      <Resource auth="Container" 
                 username="<dbusername>"
-                password="<dbpassword>" 
+                password="<dbpassword>"
+                name="jdbc/scoutmaster-ds" 
+                driverClassName="com.mysql.jdbc.Driver" 
+                maxActive="40" maxIdle="4"  minIdle="4" maxWait="10000"
+                validationQuery="SELECT 2"
+                timeBetweenEvictionRunsMillis="100000"
+                testWhileIdle="true"
+                removeAbandoned="true"
+                logAbandoned="true"
+                poolPreparedStatements="true"
                 type="javax.sql.DataSource" 
                 url="jdbc:mysql://localhost/scoutmaster?sessionVariables=storage_engine=InnoDB" 
                 />
+
 
 As we are using a global JNDI resource tomcat needs access to the mysql jar so copy it from the (now expanded) scoutmaster war by:
 cp /var/lib/tomcat7/webapps/scoutmaster/WEB-INF/lib/mysql-connector-java-5.1.21.jar /usr/share/tomcat7/lib
