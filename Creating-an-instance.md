@@ -19,6 +19,7 @@ Broadly the following steps are required to setup and instance:
 You should now be able to access your new Scoutmaster instance.
 
 Now in detail.
+
 1. Choose an instance name
 Start by choosing an instance name. The instance name would normally be the Scout group name. e.g. heidelberg. The instance name should have no spaces and only contain alphabetical characters.
 
@@ -96,11 +97,25 @@ The contents of the mysite file should be as follows:
 </VirtualHost>
 ```
 
-1. Create a new database
+4. Create a new database
+
 Login to the mysql client
 `mysql -u <user> -p `
 
-From the mysql cli create 
+From the mysql cli create a new database using your choosen instance name:
+
+`create database mysite`
+
+5. Shutdown mysql (this is important!)
+
+`sudo service mysql stop`
+
+6. Update server.xml to create a new JNDI resource which points at the above database.
+Edit tomcat's server.xml file to create a new JNDI resource that points at the new created mysql database
+
+`vi /var/lib/tomcat7/conf/server.xml`
+
+Find the '
 
 
 
