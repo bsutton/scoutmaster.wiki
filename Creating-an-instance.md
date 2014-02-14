@@ -20,14 +20,14 @@ You should now be able to access your new Scoutmaster instance.
 
 Now in detail.
 
-1. Choose an instance name
+# Choose an instance name
 Start by choosing an instance name. The instance name would normally be the Scout group name. e.g. heidelberg. The instance name should have no spaces and only contain alphabetical characters.
 
-2. Choose and create a FQDN for the new instance
+# Choose and create a FQDN for the new instance
 There are two ways you can access an instance. If you already have a FQDN for your server then you can hang multiple instances off that one domain name. This is generally the easiest way to configure multiple instances and this guide will follow that approach. If you are familiar with apache and have access to a DNS server then you can create a unique FQDN for each instance. 
 If you are sharing a single FQDN between multiple instances then Tomcat uses a 'context' name to control access to a specific instance. For example if your FQDN is scoutmaster.org.au and your instance name is 'heidelberg' then you can access the heidelberg instance by typing in the URL http://scoutmaster.org.au/heidelberg
 
-3. Configure Apache
+# Configure Apache
 Edit the Apache configuration file in /etc/apache/sites-enabled using your instance name.
 
 In this example we use: 
@@ -96,7 +96,7 @@ The contents of the mysite file should be as follows:
     RewriteRule ^/$  /mysite/ [R]
 </VirtualHost>
 ```
-4. Create a new database
+#  Create a new database
 
 Login to the mysql client
 
@@ -119,19 +119,35 @@ Finally flush the mysql privileges so the changes to immediate affect.
 
 `flush privileges;`
 
-5. Shutdown mysql (this is important!)
+# Shutdown mysql (this is important!)
 
 `sudo service mysql stop`
 
-6. Update server.xml to create a new JNDI resource which points at the above database.
+# Update server.xml to create a new JNDI resource which points at the above database.
 Edit tomcat's server.xml file to create a new JNDI resource that points at the new created mysql database
 
 `vi /var/lib/tomcat7/conf/server.xml`
 
-Find the '
+Find the tag `<GlobalNamingResources>`
+Add a `<Resource>` tag within the GlobalNamingResources tag similar to:
 
-
-
+```
+     <Resource auth="Container" 
+                name="jdbc/< the instance name you choose above >-ds" 
+                username="<the mysql username you created above>"
+                password="<the mysql password you choose above>"
+                type="javax.sql.DataSource" 
+                url="jdbc:mysql://localhost/<the database name you choose abve>?sessionVariables=storage_engine=InnoDB" 
+                driverClassName="com.mysql.jdbc.Driver" 
+                maxActive="40" maxIdle="4"  minIdle="4" maxWait="10000"
+                validationQuery="SELECT 2"
+                timeBetweenEvictionRunsMillis="100000"
+                testWhileIdle="true"
+                removeAbandoned="true"
+                logAbandoned="true"
+                poolPreparedStatements="true"
+                />
+```
 
 the 
 To install scoutmaster under ubuntu you need to install the following packages:
