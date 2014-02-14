@@ -35,7 +35,7 @@ Instance name: mysite
 If your instance name is 'mysite' then the file should be called 'mysite'.
 The contents of the mysite file should be as follows:
 
-`
+```
 <!-- This first Virtual host just forces all request to use HTTPS -->
 <VirtualHost *:80>
         ServerAdmin youremail@address.com.au
@@ -94,7 +94,7 @@ The contents of the mysite file should be as follows:
     RewriteRule ^$   /mysite/ [R]
     RewriteRule ^/$  /mysite/ [R]
 </VirtualHost>
-`
+```
 
 1. Create a new database
 Login to the mysql client
