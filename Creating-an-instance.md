@@ -4,11 +4,12 @@ Tomcat allows multiple instances of Scoutmaster to be created within a single in
 
 The follow describes setting up an instance and then each subsequent instance.
 Broadly the following steps are required to setup and instance:
+
 1. Choose an instance name.
 2. Choose and create a FQDN for the new instance
-3. Create an new database
-4. Shutdown mysql (this is important!)
-5. Create an new server in apache
+3. Configure Apache
+4. Create an new database
+5. Shutdown mysql (this is important!)
 6. Update server.xml to create a new JNDI resource which points at the above database.
 8. Copy the scoutmaster war into tomcat using the desired instance name
 9. Update the context.xml to point to the new global JNDI resource
@@ -24,6 +25,76 @@ Start by choosing an instance name. The instance name would normally be the Scou
 2. Choose and create a FQDN for the new instance
 There are two ways you can access an instance. If you already have a FQDN for your server then you can hang multiple instances off that one domain name. This is generally the easiest way to configure multiple instances and this guide will follow that approach. If you are familiar with apache and have access to a DNS server then you can create a unique FQDN for each instance. 
 If you are sharing a single FQDN between multiple instances then Tomcat uses a 'context' name to control access to a specific instance. For example if your FQDN is scoutmaster.org.au and your instance name is 'heidelberg' then you can access the heidelberg instance by typing in the URL http://scoutmaster.org.au/heidelberg
+
+3. Configure Apache
+Edit the Apache configuration file in /etc/apache/sites-enabled using your instance name.
+
+In this example we use: 
+FQDN: www.scoutmaster.org.au
+Instance name: mysite
+If your instance name is 'mysite' then the file should be called 'mysite'.
+The contents of the mysite file should be as follows:
+
+`
+<!-- This first Virtual host just forces all request to use HTTPS -->
+<VirtualHost *:80>
+        ServerAdmin youremail@address.com.au
+        ServerName www.scoutmaster.org.au
+        <IfModule mod_rewrite.c>
+            # Redirect request to SSL port.
+            RewriteEngine on
+            RewriteCond %{HTTPS} off
+            RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI}
+        </IfModule>
+</VirtualHost>
+
+<VirtualHost *:443>
+        ServerAdmin youremail@address.com.au
+        ServerName www.scoutmaster.org.au
+    SSLEngine On
+
+    <!-- As we are using SSL you need an SSL cert. For this example we use a snake oil cert -->
+    SSLCertificateFile /etc/ssl/certs/ssl-cert-snakeoil.pem
+    SSLCertificateKeyFile /etc/ssl/private/ssl-cert-snakeoil.key
+
+    <!-- The path to your scoutmaster instance -->
+    DocumentRoot /var/lib/tomcat7/webapps/mysite
+    <Directory />
+        Options FollowSymLinks
+        AllowOverride None
+    </Directory>
+    <Directory /var/lib/tomcat7/webapps/mysite/>
+        Options Indexes FollowSymLinks MultiViews
+        AllowOverride None
+        Order allow,deny
+        allow from all
+    </Directory>
+
+    ErrorLog /var/log/apache2/error.log
+
+    # Possible values include: debug, info, notice, warn, error, crit,
+    # alert, emerg.
+    LogLevel warn
+
+    CustomLog /var/log/apache2/access.log combined
+
+    ProxyRequests Off
+    ProxyPreserveHost On
+    # There is a bug in the apache ajp implementation which means that websockets
+    # don't work with ajp so we are reverting to http
+    #ProxyPassReverse /scoutmaster ajp://127.0.0.1:8009/mysite
+    #ProxyPass /scoutmaster ajp://127.0.0.1:8009/mysite
+    ProxyPassReverse /scoutmaster http://127.0.0.1:8080/mysite
+    ProxyPass /scoutmaster http://127.0.0.1:8080/mysite
+    <Location />
+        Order Allow,Deny
+        Allow from AlL
+    </Location>
+    RewriteEngine On
+    RewriteRule ^$   /mysite/ [R]
+    RewriteRule ^/$  /mysite/ [R]
+</VirtualHost>
+`
 
 1. Create a new database
 Login to the mysql client
