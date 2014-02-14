@@ -123,7 +123,8 @@ Finally flush the mysql privileges so the changes to immediate affect.
 
 `sudo service mysql stop`
 
-# Update server.xml to create a new JNDI resource which points at the above database.
+# Update server.xml 
+Update server.xml to create a new JNDI resource which points at the above database.
 Edit tomcat's server.xml file to create a new JNDI resource that points at the new created mysql database
 
 `vi /var/lib/tomcat7/conf/server.xml`
@@ -149,30 +150,3 @@ Add a `<Resource>` tag within the GlobalNamingResources tag similar to:
                 />
 ```
 
-the 
-To install scoutmaster under ubuntu you need to install the following packages:
-You need to start by downloading eclipse from:
-http://www.eclipse.org/downloads/packages/eclipse-ide-java-ee-developers/keplerr
-
-Select the 32 bit or 64 bit version as appropriate for you dev environment.
-
-From within eclipse open the Server view. 
-
-Select the Apache Tomcat 7 runtime.
-Let eclipse download and install Tomcat for you.
-
-sudo apt-get install mysql
-
-Database
-
-You now need to create the scout master database.
-
-mysql -u root -p
-
-create database scoutmaster;
-
-If you are looking to run the unit tests then you also need to create a second database.
-
-create database scoutmastertest;
-
-# deploy the war
