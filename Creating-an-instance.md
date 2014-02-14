@@ -96,15 +96,28 @@ The contents of the mysite file should be as follows:
     RewriteRule ^/$  /mysite/ [R]
 </VirtualHost>
 ```
-
 4. Create a new database
 
 Login to the mysql client
+
 `mysql -u <user> -p `
 
 From the mysql cli create a new database using your choosen instance name:
 
-`create database mysite`
+`create database mysite;`
+
+Now create an account so the site has access to the new database.
+
+`CREATE USER '<user>'@'localhost' IDENTIFIED BY '<password>';`
+
+Now give the new user access to the new database:
+
+`grant all on mysite.* to '<user>'@'localhost';`
+
+
+Finally flush the mysql privileges so the changes to immediate affect.
+
+`flush privileges;`
 
 5. Shutdown mysql (this is important!)
 
