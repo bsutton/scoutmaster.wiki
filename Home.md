@@ -35,7 +35,7 @@ At this point I see the road map as follows:
 * (complete) Provide email/sms tools to allow a leader to simply and easily communicate with their Patrol and the Patrol's parents. The aim is to allow a leader to send to a group of users. The intent is to use a flexible 'tag' system that allows a member to have multiple tags and then for a leader to select a tag or set of tags to send an email and/or sms message. 
 * (complete) Log activities (such as sending an email or sms)
 * Schedule the transmission of email/sms messages
-* Create and publish event activities as a calendar including meeting times and places.
+* (complete) Create and publish event activities as a calendar including meeting times and places.
 * Track households and relationships with contacts within the household.
 * (complete) provide a method to bulk import contacts from a CSV file
 
