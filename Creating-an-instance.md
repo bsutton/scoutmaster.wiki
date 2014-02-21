@@ -108,11 +108,11 @@ From the mysql cli create a new database using your choosen instance name:
 
 Now create an account so the site has access to the new database.
 
-`CREATE USER '<user>'@'localhost' IDENTIFIED BY '<password>';`
+`CREATE USER '<user>'@'127.0.0.1' IDENTIFIED BY '<password>';`
 
 Now give the new user access to the new database:
 
-`grant all on mysite.* to '<user>'@'localhost';`
+`grant all on mysite.* to '<user>'@'127.0.0.1';`
 
 
 Finally flush the mysql privileges so the changes to immediate affect.
