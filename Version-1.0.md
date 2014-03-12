@@ -48,7 +48,7 @@ The system will support an extensible set of relationships. The following have b
 * Spouse of - Spouse of
 * Within our catchment - In our catchment (used for tracking schools)
 
-# Email/SMS broadcasts (complte)
+# Email/SMS broadcasts (complete)
 Provide email/sms tools to allow a leader to simply and easily communicate with their Patrol and the Patrol's parents. The aim is to allow a leader to send to a group of Contacts. The intent is to use a flexible 'tag' system that allows a member to have multiple tags and then for a leader to select a tag or set of tags to send an email and/or sms message.
 The contact will have a set of flags indicating their preferred method of receiving communications.
 
