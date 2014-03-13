@@ -6,12 +6,14 @@ Click a tab at the top of the page to see different aspects of the Contact's inf
 
 ##Searching
 Search for a Contact by typing their name in the Search bar.
+
 ![Search Bar](https://raw.githubusercontent.com/bsutton/scoutmaster/master/scoutmaster/wiki-images/SearchBar.png)
 
 You can search for all members of a Section by entering the Section name into the Search bar.
 
 ## Adding Contacts
 To create a new contact click the 'New' button, enter their details and then click 'Save'.
+
 ![New Button](https://raw.githubusercontent.com/bsutton/scoutmaster/master/scoutmaster/wiki-images/NewButton.png)
 
 ## Editing Contacts
@@ -19,7 +21,7 @@ To edit an existing contact find their details using the Search Bar and then sim
 
 ## Sending emails
 Send an email to a Contact by clicking the email icon.
-![Email Icon](https://raw.githubusercontent.com/bsutton/scoutmaster/master/scoutmaster/wiki-images/Email Icon.png)
+![Email Icon](https://raw.githubusercontent.com/bsutton/scoutmaster/master/scoutmaster/wiki-images/EmailIcon.png)
 
 You can also send emails to a large group of Contact by using the Bulk Email option under the Communications menu.
 ## Tags
