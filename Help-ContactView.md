@@ -1,19 +1,19 @@
 #Contacts
 The Contacts page allows you to manage Members and non Member contact details.
-Click the tabs at the top of the page to see different aspects of the contacts information.
+Click a tab at the top of the page to see different aspects of the Contact's information.
 
 ![Select Tab](https://raw.githubusercontent.com/bsutton/scoutmaster/master/scoutmaster/wiki-images/SelectTab.png)
+
+##Searching
+Search for a Contact by typing their name in the Search bar.
+
+You can search for all members of a Section by entering the Section name into the Search bar.
 
 ## Adding Contacts
 To create a new contact click the 'New' button, enter their details and then click 'Save'.
 
 ## Editing Contacts
 To edit an existing contact find their details using the Search Bar and then simply change any of their details by moving between the tabs and click 'Save' once done. If you change your mind just click the 'Cancel' button at any time.
-
-##Searching
-Search for a Contact by typing their name in the Search bar.
-
-You can search for all members of a Section by entering the Section name into the Search bar.
 
 ## Sending emails
 Send an email to a Contact by clicking the email icon.
