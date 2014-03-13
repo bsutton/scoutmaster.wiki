@@ -1,4 +1,4 @@
-#Contacts
+#Help
 The Contacts page allows you to manage Members and non Member contact details.
 Click a tab at the top of the page to see different aspects of the Contact's information.
 
