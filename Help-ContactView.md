@@ -1,6 +1,6 @@
 #Help
 The Contacts page allows you to manage Members and non Member contact details.
-Click a tab at the top of the page to see different aspects of the Contact's information.
+Click a tab at the top of the page to see different aspects of a Contact's information.
 
 ![Select Tab](https://raw.githubusercontent.com/bsutton/scoutmaster/master/scoutmaster/wiki-images/SelectTab.png)
 
