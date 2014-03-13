@@ -6,21 +6,25 @@ Click a tab at the top of the page to see different aspects of the Contact's inf
 
 ##Searching
 Search for a Contact by typing their name in the Search bar.
+![Search Bar](https://raw.githubusercontent.com/bsutton/scoutmaster/master/scoutmaster/wiki-images/SearchBar.png)
 
 You can search for all members of a Section by entering the Section name into the Search bar.
 
 ## Adding Contacts
 To create a new contact click the 'New' button, enter their details and then click 'Save'.
+![New Button](https://raw.githubusercontent.com/bsutton/scoutmaster/master/scoutmaster/wiki-images/NewButton.png)
 
 ## Editing Contacts
 To edit an existing contact find their details using the Search Bar and then simply change any of their details by moving between the tabs and click 'Save' once done. If you change your mind just click the 'Cancel' button at any time.
 
 ## Sending emails
 Send an email to a Contact by clicking the email icon.
+![Email Icon](https://raw.githubusercontent.com/bsutton/scoutmaster/master/scoutmaster/wiki-images/Email Icon.png)
 
 You can also send emails to a large group of Contact by using the Bulk Email option under the Communications menu.
 ## Tags
 Tags allow you to group Contacts. A Contact can belong to any number of Tags. Some tags are automatically assigned to a Contact others you can add as you need. 
+![Tag](https://raw.githubusercontent.com/bsutton/scoutmaster/master/scoutmaster/wiki-images/Tag.png)
 
 
 For instance the Group's Treasurer is automatically added to the 'Group Committee' Tag when you set their Role to Treasurer. 
