@@ -13,7 +13,7 @@ The Scoutmaster team recommend that you use a consistent naming convention when 
 ##Passwords
 The Password that a User will need to enter to login to Scoutmaster.
 
-It is critical that Users choose a strong password due to the sensitive data held by Scoutmaster. Scoutmaster enforce this by requiring that a password is at lease eight (8) characters long and contains at least two digits and at least two of the following characters !@#$%^&*()_+ 
+It is critical that Users choose a strong password due to the sensitive data held by Scoutmaster. Scoutmaster enforce this by requiring that a password is at lease eight (8) characters long and contains at least two digits and at least two of the following characters !@#$%^&*()
 
 ##Confirm Password
 When entering or changing a User's password you need to enter it twice so we can be sure you have entered it correctly.
