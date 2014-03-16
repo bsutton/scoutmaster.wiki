@@ -7,7 +7,8 @@ The documentation on JNDI is not very helpful so these few notes may help.
 JNDI is referenced from two locations in scoutmaster.
 
 1) WEB-INF/classes/META-INF/persistence.xml
-2) web.xml
+
+2) au.org.scoutmaster.application.ContextListener.java
 
 #JPA
 JPA uses the persistence.xml file to access the db. 
@@ -18,12 +19,8 @@ The persistence.xml contains a line:
 The key part of this entry is the data source name 'scoutmaster-ds'.
 
 #liquibase
-In web.xml 
 
-    <context-param>
-      <param-name>liquibase.datasource</param-name>
-      <param-value>java:comp/env/jdbc/scoutmaster-ds</param-value>
-    </context-param>
+private static final String JNDI_SCOUTMASTER_DS = "java:comp/env/jdbc/scoutmaster-ds";
 
 Again in the above the data source name is once again 'scoutmaster-ds'.
 
@@ -34,12 +31,14 @@ The above data source names link to the local context.xml at:
 
     <?xml version="1.0" encoding="UTF-8"?>
     <Context antiJARLocking="true" path="/scoutmaster">
-        <ResourceLink name="jdbc/scoutmaster-ds" global="jdbc/scoutmaster-ds" type="javax.sql.DataSource" /> 
+        <ResourceLink name="jdbc/scoutmaster-ds" global="jdbc/default-ds" type="javax.sql.DataSource" /> 
     </Context>
 
 Your can see from the above that context.xml has a name="jdbc/scoutmaster-ds". which is the name that the liquibase and persistence.xml settings are referring to.
 
 The context.xml is a link to the actual JNDI resource which is defined in tomcat's server.xml in /var/lib/tomcat7/conf/server.xml
+
+The 'global' attribute provides the name of the Global resource found in the server.xml.
 
 #GlobalNamingResource
 The server.xml has a section GlobalNamingResource which has the actual JNDI Resource definition:
@@ -47,7 +46,7 @@ The server.xml has a section GlobalNamingResource which has the actual JNDI Reso
      <Resource auth="Container" 
                 driverClassName="com.mysql.jdbc.Driver" 
                 maxActive="40" maxIdle="4" 
-                name="jdbc/scoutmaster-ds" 
+                name="jdbc/default-ds" 
                 username="<dbusername>"
                 password="<dbpassword>" 
                 type="javax.sql.DataSource" 
