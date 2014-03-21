@@ -20,12 +20,7 @@ The Allocate Books Wizard allows you to allocate 1 or more books to a Member or 
 ##Printing Allocation Acknowledgements
 At the end of the Allocation wizard you will be given the chance to print each Acknowledgement. You can also print or re-print individual Acknowledgements from the 'Action bar' on the 'Acknowledgement Tab'.
 
-## Adding Raffles
-To create a new contact click the 'New' button, enter the Raffle details and then click 'Save'.
-
-![New Button](https://raw.githubusercontent.com/bsutton/scoutmaster/master/scoutmaster/wiki-images/NewButton.png)
-
-## Editing Raffles
-To edit an existing Raffle find their details using the Search Bar and then simply change any of their details by moving between the tabs and click 'Save' once done. If you change your mind just click the 'Cancel' button at any time.
+## General Management
+Once you have Imported and or Allocated books you can managed individual books or allocations via the Raffle Management page. Click the Books or Allocations tab to edit individual books or allocations.
 
 
