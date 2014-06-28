@@ -39,10 +39,10 @@ The 'name' attribute of the ResourceLink must match the jndi resource referenced
 
 e.g. If persistence.xml contains **'java:comp/env/jdbc/scoutmaster-ds'** then the 'name' attribute in the context.xml ResourceLink must be **'jdbc/scoutmaster-ds'**.
 
-`<?xml version="1.0" encoding="UTF-8"?>`
-`    <Context antiJARLocking="true" path="/scoutmaster">`
-`        <ResourceLink name="jdbc/scoutmaster-ds" global="jdbc/default-ds" type="javax.sql.DataSource" /> `
-`    </Context>`
+> <?xml version="1.0" encoding="UTF-8"?>
+>     <Context antiJARLocking="true" path="/scoutmaster">
+>         <ResourceLink name="jdbc/scoutmaster-ds" global="jdbc/default-ds" type="javax.sql.DataSource" /> 
+>     </Context>
 
 The ResourceLink purely exists to point JNDI at the GlobalNamingResource located in server.xml.
 The 'global' attribute provides the name of the GlobalNamingResource found in server.xml.
@@ -53,15 +53,15 @@ The server.xml has a section GlobalNamingResource which has the actual JNDI Reso
 ##GlobalNamingResource
 The 'name' attribute of the GlobalNamingResource must match the 'global' attribute from the above context.xml.
 
-     <Resource auth="Container" 
-                name="jdbc/default-ds" 
-                driverClassName="com.mysql.jdbc.Driver" 
-                maxActive="40" maxIdle="4" 
-                username="<dbusername>"
-                password="<dbpassword>" 
-                type="javax.sql.DataSource" 
-                url="jdbc:mysql://localhost/<dbname>?sessionVariables=storage_engine=InnoDB" 
-                />
+>      <Resource auth="Container" 
+>                 name="jdbc/default-ds" 
+>                 driverClassName="com.mysql.jdbc.Driver" 
+>                 maxActive="40" maxIdle="4" 
+>                 username="<dbusername>"
+>                 password="<dbpassword>" 
+>                 type="javax.sql.DataSource" 
+>                 url="jdbc:mysql://localhost/<dbname>?sessionVariables=storage_engine=InnoDB" 
+>                 />
 
 The entries `<dbusername> <dbpassword> <dbname>` are place holders in the above example. They need to be replaced with the actual database username, password and schema name.
 
@@ -70,7 +70,7 @@ The entries `<dbusername> <dbpassword> <dbname>` are place holders in the above 
 JPA, which is used throughout scoutmaster to access the database, uses the persistence.xml (/var/lib/tomcat8/webapps/scoutmaster/WEB-INF/classes/META-INF/persistence.xml)  file to access the db. 
 
 The persistence.xml contains a line:
-    `<non-jta-data-source>java:comp/env/jdbc/scoutmaster-ds</non-jta-data-source>`
+>     <non-jta-data-source>java:comp/env/jdbc/scoutmaster-ds</non-jta-data-source>
 
 The key part of this entry is the data source name 'jdbc/scoutmaster-ds'.
 
@@ -81,7 +81,7 @@ This must match the 'name' attribute of the ResourceLink in the file context.xml
 Liquibase's job is to ensure that the database schema is up to date. Each time scoutmaster is ran, liquibase is used to check the database's version and if necessary will perform a database upgrade before scoutmaster is allowed to run.
 Liquibase needs direct jdbc access to the database and as such cannot use JPA. The result is that Liquibase needs to do its own JNDI lookup. This is done via `au.org.scoutmaster.application.ContextListener.java`.
 
-`private static final String JNDI_SCOUTMASTER_DS = "java:comp/env/jdbc/scoutmaster-ds";`
+> private static final String JNDI_SCOUTMASTER_DS = "java:comp/env/jdbc/scoutmaster-ds";
 
 The key part of this entry is the data source name 'jdbc/scoutmaster-ds'.
 
@@ -110,8 +110,6 @@ When copying context.xml to the engine directory it is renamed to scoutmaster.xm
 
 In your development environment you will probably need to create the above scoutmaster.xml file yourself.
 
-
-
 Your can see from the above that context.xml has a name="jdbc/scoutmaster-ds". which is the name that the liquibase and persistence.xml settings are referring to.
 
 #running multiple scoutmaster instances
@@ -120,19 +118,20 @@ Running multiple scoutmaster instances is actually fairly easy. You need to depl
 Finally you need to change the context.xml file (or actually its copy that is made in .../Catalina/locahlohost) to point to the appropriate Resource in server.xml.
 This is where tomcat's copying of context.xml to the ../Catalina/locahost directory makes sense. As stated above each copy of the scoutmaster war that you make must be given a unique name. That unique name used used when creating the webapp directory for the war to be deployed into as well as being used as the name of the copy of context.xml that is placed in .../Catalina/localhost.
 So if you have a war called scoutmaster.war you will get:
-.../webapps/scoutmaster
-.../Catalina/localhost/scoutmaster.xml
+> .../webapps/scoutmaster
+> .../Catalina/localhost/scoutmaster.xml
 
 If you have a second war (copy of scoutmaster.war) called scoutmastertest.war then you will get:
-.../webapps/scoutmastertest
-.../Catalina/localhost/scoutmastertest.xml
+> .../webapps/scoutmastertest
+> .../Catalina/localhost/scoutmastertest.xml
 
 So in the above scenario post deployment of the war file you need to update .../Catalina/localhost/scoutmastertest.xml
 to contain something like:
-`<?xml version="1.0" encoding="UTF-8"?>`
-`    <Context antiJARLocking="true" path="/scoutmaster">`
-`        <ResourceLink name="jdbc/scoutmaster-ds" global="jdbc/test-ds" type="javax.sql.DataSource" /> `
-`    </Context>`
+
+> <?xml version="1.0" encoding="UTF-8"?>
+>     <Context antiJARLocking="true" path="/scoutmaster">
+>         <ResourceLink name="jdbc/scoutmaster-ds" global="jdbc/test-ds" type="javax.sql.DataSource" /> 
+>     </Context>
 
 You then need a second Resource entry in the GlobalNameResource section of server.xml which should look something like:
 
@@ -155,22 +154,21 @@ The above assumes that the mysql schema name is 'scoutmastertest'.
 If you get a 'NameNotFoundException' with a Name of [jdbc/default-ds] then tomcat can't find the GlobalNamingResource in server.xml. Check that you have created the resource and that its name attribute is: jdbc/default-ds
 
 e.g.
-/var/lib/tomcat8/conf/server.xml
+`/var/lib/tomcat8/conf/server.xml`
 
 should contain
 
-`<GlobalNamingResource>`
-`....`
-
-`     <Resource auth="Container" `
-`                name="jdbc/default-ds" `
-`                driverClassName="com.mysql.jdbc.Driver" `
-`                maxActive="40" maxIdle="4" `
-`                username="<dbusername>"`
-`                password="<dbpassword>" `
-`                type="javax.sql.DataSource" `
-`                url="jdbc:mysql://localhost/<dbname>?sessionVariables=storage_engine=InnoDB" `
-`                />`
+> <GlobalNamingResource>
+> ....
+>     <Resource auth="Container" 
+>                 name="jdbc/default-ds" 
+>                 driverClassName="com.mysql.jdbc.Driver" 
+>                 maxActive="40" maxIdle="4" 
+>                 username="<dbusername>"
+>                 password="<dbpassword>" 
+>                 type="javax.sql.DataSource" 
+>                 url="jdbc:mysql://localhost/<dbname>?sessionVariables=storage_engine=InnoDB" 
+>                 />
 
 
 
