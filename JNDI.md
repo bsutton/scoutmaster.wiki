@@ -161,15 +161,15 @@ should contain
 `<GlobalNamingResource>`
 `....`
 
-     <Resource auth="Container" 
-                name="jdbc/default-ds" 
-                driverClassName="com.mysql.jdbc.Driver" 
-                maxActive="40" maxIdle="4" 
-                username="<dbusername>"
-                password="<dbpassword>" 
-                type="javax.sql.DataSource" 
-                url="jdbc:mysql://localhost/<dbname>?sessionVariables=storage_engine=InnoDB" 
-                />
+`     <Resource auth="Container" `
+`                name="jdbc/default-ds" `
+`                driverClassName="com.mysql.jdbc.Driver" `
+`                maxActive="40" maxIdle="4" `
+`                username="<dbusername>"`
+`                password="<dbpassword>" `
+`                type="javax.sql.DataSource" `
+`                url="jdbc:mysql://localhost/<dbname>?sessionVariables=storage_engine=InnoDB" `
+`                />`
 
 
 
