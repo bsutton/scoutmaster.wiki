@@ -135,15 +135,16 @@ to contain something like:
 `    </Context>`
 
 You then need a second Resource entry in the GlobalNameResource section of server.xml which should look something like:
-     <Resource auth="Container" 
-                name="jdbc/test-ds" 
-                driverClassName="com.mysql.jdbc.Driver" 
-                maxActive="40" maxIdle="4" 
-                username="<dbusername>"
-                password="<dbpassword>" 
-                type="javax.sql.DataSource" 
-                url="jdbc:mysql://localhost/scoutmastertest?sessionVariables=storage_engine=InnoDB" 
-                />
+
+>      <Resource auth="Container" 
+>                 name="jdbc/test-ds" 
+>                 driverClassName="com.mysql.jdbc.Driver" 
+>                 maxActive="40" maxIdle="4" 
+>                 username="<dbusername>"
+>                 password="<dbpassword>" 
+>                 type="javax.sql.DataSource" 
+>                 url="jdbc:mysql://localhost/scoutmastertest?sessionVariables=storage_engine=InnoDB" 
+>                 />
 
 
 The above assumes that the mysql schema name is 'scoutmastertest'.
