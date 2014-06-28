@@ -37,6 +37,8 @@ The above data source names link to the local context.xml at:
 I'm still having some problems with this working correctly. From what I can tell at deployment time this file is meant to be copied to the tomcat conf engine directory which looks like:
 /var/lib/tomcat8/conf/Catalina/localhost/scoutmaster.xml
 
+In your development enviornment you will probably need to create the above scoutmaster.xml file yourself.
+
 
 
 Your can see from the above that context.xml has a name="jdbc/scoutmaster-ds". which is the name that the liquibase and persistence.xml settings are referring to.
