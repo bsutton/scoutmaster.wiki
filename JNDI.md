@@ -8,9 +8,10 @@ JNDI is referenced from two locations in scoutmaster.
 
 1) WEB-INF/classes/META-INF/persistence.xml
 
-This used by virtually all of the database access code with the exception of liquibase.
+This used by all of the database access code with the exception of liquibase.
 
 2) au.org.scoutmaster.application.ContextListener.java
+
 This is used by liquibase as it needs direct (jdbc) access to the database and hence can't use JPA. Liquibase is solely responsible for database upgrades. Liquibase runs each time scoutmaster is started and checks that the database has been fully upgraded before letting scoutmaster start.
 
 #Assumptions:
