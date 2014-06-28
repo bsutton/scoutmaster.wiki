@@ -1,6 +1,6 @@
 Scoutmaster users JNDI to access the mysql database.
 
-The reason was that we wanted to have the mysql username, password and db name outside of the war (for obvious security reasons).
+The reason that JNDI is was used is that we wanted to have the mysql username, password and db name outside of the war (for obvious security reasons).
 
 The documentation on JNDI is not very helpful so these few notes may help.
 
@@ -14,14 +14,14 @@ This used by all of the database access code with the exception of liquibase.
 
 This is used by liquibase as it needs direct (jdbc) access to the database and hence can't use JPA. Liquibase is solely responsible for database upgrades. Liquibase runs each time scoutmaster is started and checks that the database has been fully upgraded before letting scoutmaster start.
 
-#Assumptions:
+##Assumptions:
 
 Tomcat is installed at: /var/lib/tomcat8
 
 Your webapp name is: scoutmaster
 
-### Configuration files
-The configuration required to enable the above to access the scoutmaster database via JNDI are:
+# Configuration files
+The configuration files required to enable liquibase and JPA to access the scoutmaster database via JNDI are:
 
 ##context.xml
 
@@ -31,25 +31,26 @@ Location: /var/lib/tomcat8/webapps/scoutmaster/META-INF/context.xml
 
 /var/lib/tomcat8/conf/Catalina/localhost/scoutmaster.xml
 
+At runtime tomcat uses the copied version (.../scoutmaster.xml) not context.xml.
+
 The context.xml file contains a ResourceLink.
 
 The 'name' attribute of the ResourceLink must match the jndi resource referenced in persistence.xml and ContextListener.java but with the jndi prefix removed.
 
-e.g. If persistence.xml contains 'java:comp/env/jdbc/scoutmaster-ds'
-
-Then the 'name' attribute in the context.xml ResourceLink must be 'jdbc/scoutmaster-ds'.
+e.g. If persistence.xml contains **'java:comp/env/jdbc/scoutmaster-ds'** then the 'name' attribute in the context.xml ResourceLink must be **'jdbc/scoutmaster-ds'**.
 
 `<?xml version="1.0" encoding="UTF-8"?>`
-    `<Context antiJARLocking="true" path="/scoutmaster">`
-        `<ResourceLink name="jdbc/scoutmaster-ds" global="jdbc/default-ds" type="javax.sql.DataSource" /> `
-    `</Context>`
+`    <Context antiJARLocking="true" path="/scoutmaster">`
+`        <ResourceLink name="jdbc/scoutmaster-ds" global="jdbc/default-ds" type="javax.sql.DataSource" /> `
+`    </Context>`
 
+The ResourceLink purely exists to point JNDI at the GlobalNamingResource located in server.xml.
 The 'global' attribute provides the name of the GlobalNamingResource found in server.xml.
 
 ##server.xml
 The server.xml has a section GlobalNamingResource which has the actual JNDI Resource definition:
 
-#GlobalNamingResource
+##GlobalNamingResource
 The 'name' attribute of the GlobalNamingResource must match the 'global' attribute from the above context.xml.
 
      <Resource auth="Container" 
@@ -62,42 +63,42 @@ The 'name' attribute of the GlobalNamingResource must match the 'global' attribu
                 url="jdbc:mysql://localhost/<dbname>?sessionVariables=storage_engine=InnoDB" 
                 />
 
-The entries <dbusername> <dbpassword> <dbname> are place holders in the above example. The need to be replaced with the actual database username, password and schema name.
+The entries `<dbusername> <dbpassword> <dbname>` are place holders in the above example. They need to be replaced with the actual database username, password and schema name.
 
 
-##JPA
-JPA, which is used throughout scoutmaster to access the database, uses the persistence.xml file to access the db. 
+#JPA
+JPA, which is used throughout scoutmaster to access the database, uses the persistence.xml (/var/lib/tomcat8/webapps/scoutmaster/WEB-INF/classes/META-INF/persistence.xml)  file to access the db. 
 
 The persistence.xml contains a line:
-    <non-jta-data-source>java:comp/env/jdbc/scoutmaster-ds</non-jta-data-source>
+    `<non-jta-data-source>java:comp/env/jdbc/scoutmaster-ds</non-jta-data-source>`
 
 The key part of this entry is the data source name 'jdbc/scoutmaster-ds'.
 
-This must match the 'name' attribute of the Resource link in the file context.xml.
+This must match the 'name' attribute of the ResourceLink in the file context.xml.
 
 #liquibase
 
-Liquibase's job is to ensure that the database schema is up to date. Each time scoutmaster is run liquibase is used to check the database's version an if necessary will perform a database upgrade before scoutmaster is allowed to run.
+Liquibase's job is to ensure that the database schema is up to date. Each time scoutmaster is ran, liquibase is used to check the database's version and if necessary will perform a database upgrade before scoutmaster is allowed to run.
 Liquibase needs direct jdbc access to the database and as such cannot use JPA. The result is that Liquibase needs to do its own JNDI lookup. This is done via `au.org.scoutmaster.application.ContextListener.java`.
 
 `private static final String JNDI_SCOUTMASTER_DS = "java:comp/env/jdbc/scoutmaster-ds";`
 
 The key part of this entry is the data source name 'jdbc/scoutmaster-ds'.
 
-This must match the 'name' attribute of the Resource link in the file context.xml.
+This must match the 'name' attribute of the ResourceLink in the file context.xml.
 
 ## Understanding JNDI lookup
 Firstly a brief explanation of the process that JNDI uses to find your database credentials.
-Our liquibase initialisation java code does a context lookup on "java:comp/env/jdbc/scoutmaster-ds". This causes tomcat to search for our webapp's local context.xml file 
+Our liquibase initialisation code does a context lookup on **"java:comp/env/jdbc/scoutmaster-ds"**. This causes tomcat to search for our webapp's local context.xml file 
 /var/lib/tomcat8/webapps/scoutmaster/META-INF/context.xml.
 
-You need to remember that when you deploy your war the context.xml is copied to /var/lib/tomcat8/conf/Catalina/localohst/scoutmaster.xml and it is the scoutmaster.xml file that tomcat uses at runtime.
+You need to remember that when you deploy your war the context.xml is copied to /var/lib/tomcat8/conf/Catalina/localohst/scoutmaster.xml and it is the scoutmaster.xml file that tomcat actually uses at runtime.
 
-Our context.xml file contains a ResourceLink with an attribute of name="jdbc/scoutmaster-ds". If you strip "java:comp/env/" from As"java:comp/env/jdbc/scoutmaster-ds" you get left with an exact match. So tomcat selects the matching ResoureLink (name="jdbc/scoutmaster-ds").
+Our context.xml file contains a ResourceLink with an attribute of name="jdbc/scoutmaster-ds". If you strip "java:comp/env/" from the above "java:comp/env/jdbc/scoutmaster-ds" you get left with an exact match. So tomcat selects the matching ResoureLink (name="jdbc/scoutmaster-ds") in context.xml.
 
 Our ResoureLink then has a attribute 'global="jdbc/default-ds"'. This tells jndi that the database details are defined as a GlobalNamingResource. GlobalNamingResources are located in server.xml (in tomcat's 'conf' directory (/var/lib/tomcat8/conf). 
 
-So jndi does a lookup in server.xml for the GlobalNamingResources named 'jdbc/default-ds'. At this point jndi has the database connection details and we are good to go.
+So jndi does a lookup in server.xml for the GlobalNamingResource named 'jdbc/default-ds'. At this point jndi has the database connection details and we are good to go.
 
 ##Development environment
 Setting up your development environment is a little bit different.
