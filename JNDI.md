@@ -39,10 +39,10 @@ The 'name' attribute of the ResourceLink must match the jndi resource referenced
 
 e.g. If persistence.xml contains **'java:comp/env/jdbc/scoutmaster-ds'** then the 'name' attribute in the context.xml ResourceLink must be **'jdbc/scoutmaster-ds'**.
 
-> <?xml version="1.0" encoding="UTF-8"?>
->     <Context antiJARLocking="true" path="/scoutmaster">
->         <ResourceLink name="jdbc/scoutmaster-ds" global="jdbc/default-ds" type="javax.sql.DataSource" /> 
->     </Context>
+``` <?xml version="1.0" encoding="UTF-8"?>
+     <Context antiJARLocking="true" path="/scoutmaster">
+         <ResourceLink name="jdbc/scoutmaster-ds" global="jdbc/default-ds" type="javax.sql.DataSource" /> 
+     </Context>```
 
 The ResourceLink purely exists to point JNDI at the GlobalNamingResource located in server.xml.
 The 'global' attribute provides the name of the GlobalNamingResource found in server.xml.
