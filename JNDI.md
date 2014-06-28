@@ -115,8 +115,37 @@ In your development environment you will probably need to create the above scout
 Your can see from the above that context.xml has a name="jdbc/scoutmaster-ds". which is the name that the liquibase and persistence.xml settings are referring to.
 
 #running multiple scoutmaster instances
-Running multiple scoutmaster instances is actually fairly easy. You need to deploy multiple copies of the scoutmaster.war (each war file must have a different name) and then you need to create an individual Resource in the server.xml file as above. Each resource needs to point to a different schema.
-You then need to configure the context.xml file to point to the appropriate Resource in server.xml.
+Running multiple scoutmaster instances is actually fairly easy. You need to deploy multiple copies of the scoutmaster.war (each war file must have a different name) and then you need to create an individual Resource in the GlobalNamingResource section of server.xml file as above. Each resource needs to point to a different schema.
+
+Finally you need to change the context.xml file (or actually its copy that is made in .../Catalina/locahlohost) to point to the appropriate Resource in server.xml.
+This is where tomcat's copying of context.xml to the ../Catalina/locahost directory makes sense. As stated above each copy of the scoutmaster war that you make must be given a unique name. That unique name used used when creating the webapp directory for the war to be deployed into as well as being used as the name of the copy of context.xml that is placed in .../Catalina/localhost.
+So if you have a war called scoutmaster.war you will get:
+.../webapps/scoutmaster
+.../Catalina/localhost/scoutmaster.xml
+
+If you have a second war (copy of scoutmaster.war) called scoutmastertest.war then you will get:
+.../webapps/scoutmastertest
+.../Catalina/localhost/scoutmastertest.xml
+
+So in the above scenario post deployment of the war file you need to update .../Catalina/localhost/scoutmastertest.xml
+to contain something like:
+`<?xml version="1.0" encoding="UTF-8"?>`
+`    <Context antiJARLocking="true" path="/scoutmaster">`
+`        <ResourceLink name="jdbc/scoutmaster-ds" global="jdbc/test-ds" type="javax.sql.DataSource" /> `
+`    </Context>`
+
+You then need a second Resource entry in the GlobalNameResource section of server.xml which should look something like:
+
+` <Resource auth="Container" `
+                `name="jdbc/test-ds" `
+                `driverClassName="com.mysql.jdbc.Driver" `
+                `maxActive="40" maxIdle="4" `
+                `username="<dbusername>"`
+                `password="<dbpassword>" `
+                `type="javax.sql.DataSource" `
+                `url="jdbc:mysql://localhost/scoutmastertest?sessionVariables=storage_engine=InnoDB" `
+                `/>`
+The above assumes that the mysql schema name is 'scoutmastertest'.
 
 ## diagnosing errors
 [ContextListener] javax.naming.NameNotFoundException: Name [jdbc/default-ds] is not bound in this Context. Unable to find [jdbc].
