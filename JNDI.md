@@ -4,17 +4,20 @@ The reason was that we wanted to have the mysql username, password and db name o
 
 The documentation on JNDI is not very helpful so these few notes may help.
 
+JNDI is referenced from two locations in scoutmaster.
+
+1) WEB-INF/classes/META-INF/persistence.xml
+
+This used by virtually all of the database access code with the exception of liquibase.
+
+2) au.org.scoutmaster.application.ContextListener.java
+This is used by liquibase as it needs direct (jdbc) access to the database and hence can't use JPA. Liquibase is solely responsible for database upgrades. Liquibase runs each time scoutmaster is started and checks that the database has been fully upgraded before letting scoutmaster start.
+
 #Assumptions:
 
 Tomcat is installed at: /var/lib/tomcat8
 
 Your webapp name is: scoutmaster
-
-JNDI is referenced from two locations in scoutmaster.
-
-1) WEB-INF/classes/META-INF/persistence.xml
-
-2) au.org.scoutmaster.application.ContextListener.java
 
 ## Configuration files
 The configuration required to enable the above to access the scoutmaster database via JNDI are:
