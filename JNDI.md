@@ -27,16 +27,21 @@ Again in the above the data source name is once again 'scoutmaster-ds'.
 #context.xml
 The above data source names link to the local context.xml at: 
 
-    /var/lib/tomcat7/webapps/scoutmaster/META-INF/context.xml
+    /var/lib/tomcat8/webapps/scoutmaster/META-INF/context.xml
 
     <?xml version="1.0" encoding="UTF-8"?>
     <Context antiJARLocking="true" path="/scoutmaster">
         <ResourceLink name="jdbc/scoutmaster-ds" global="jdbc/default-ds" type="javax.sql.DataSource" /> 
     </Context>
 
+I'm still having some problems with this working correctly. From what I can tell at deployment time this file is meant to be copied to the tomcat conf engine directory which looks like:
+/var/lib/tomcat8/conf/Catalina/localhost/scoutmaster.xml
+
+
+
 Your can see from the above that context.xml has a name="jdbc/scoutmaster-ds". which is the name that the liquibase and persistence.xml settings are referring to.
 
-The context.xml is a link to the actual JNDI resource which is defined in tomcat's server.xml in /var/lib/tomcat7/conf/server.xml
+The context.xml is a link to the actual JNDI resource which is defined in tomcat's server.xml in /var/lib/tomcat8/conf/server.xml
 
 The 'global' attribute provides the name of the Global resource found in the server.xml.
 
