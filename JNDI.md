@@ -174,7 +174,6 @@ should contain
                      url="jdbc:mysql://localhost/<dbname>?sessionVariables=storage_engine=InnoDB" 
                      />
 
-Brett was here.
 
 
 
