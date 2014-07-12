@@ -90,7 +90,10 @@ This must match the 'name' attribute of the ResourceLink in the file context.xml
 
 ## Understanding JNDI lookup
 Firstly a brief explanation of the process that JNDI uses to find your database credentials.
-Our liquibase initialisation code does a context lookup on **"java:comp/env/jdbc/scoutmaster-ds"**. This causes tomcat to search for our webapp's local context.xml file 
+Our liquibase initialisation code does a context lookup on 
+**java:comp/env/jdbc/scoutmaster-ds**. 
+
+This causes tomcat to search for our webapp's local context.xml file 
 /var/lib/tomcat8/webapps/scoutmaster/META-INF/context.xml.
 
 You need to remember that when you deploy your war the context.xml is copied to /var/lib/tomcat8/conf/Catalina/localohst/scoutmaster.xml and it is the scoutmaster.xml file that tomcat actually uses at runtime.
@@ -104,14 +107,83 @@ So jndi does a lookup in server.xml for the GlobalNamingResource named 'jdbc/def
 ##Development environment
 Setting up your development environment is a little bit different.
 
-I'm still having some problems with this working correctly. From what I can tell at deployment time the file context.xml is copied to the  tomcat conf 'engine' directory.
-In our case the engine is Catalina and our webapp is running on localhost so the engine directory is:
-/var/lib/tomcat8/conf/Catalina/localhost
-When copying context.xml to the engine directory it is renamed to scoutmaster.xml (the webapp name).
+If you are using Eclipse IDE for Java EE Developers (Luna 4.4) then you need to create the Resource in the server.xml located under your Eclipse workspace Servers directory.
 
-In your development environment you will probably need to create the above scoutmaster.xml file yourself.
+So on my system:
 
-Your can see from the above that context.xml has a name="jdbc/scoutmaster-ds". which is the name that the liquibase and persistence.xml settings are referring to.
+Eclipse workspace path: 
+
+`~/workspaces/scoutmaster`
+
+Tomcat Server Name: 
+
+`Tomcat v8.0 Server at localhost`
+
+- this was created by adding a server from the Debug view in eclipse if you change the name change the below path.
+
+As such my Tomcat Server path is
+
+Tomcat Server: 
+
+`~/workspaces/scoutmaster/Servers/Tomcat v8.0 Server at localhost-config`
+
+And my server.xml file is located at:
+
+`~/workspaces/scoutmaster/Servers/Tomcat v8.0 Server at localhost-config/server.xml`
+
+The contents of my GlobalNamingResources server.xml file is:
+
+>		<GlobalNamingResources>
+>		<!-- Editable user database that can also be used by
+>         UserDatabaseRealm to authenticate users
+>    	-->
+
+>		<Resource auth="Container" description="User database that can be updated and saved" factory="org.apache.catalina.users.MemoryUserDatabaseFactory" name="UserDatabase" pathname="conf/tomcat-users.xml" type="org.apache.catalina.UserDatabase"/>
+>	
+>     <Resource auth="Container"   
+>	            driverClassName="com.mysql.jdbc.Driver" 
+>	            username="A USERNAME"
+>	            password="A PASSWORD" 
+>	            maxActive="40" maxIdle="4" 
+>	            type="javax.sql.DataSource" 
+>	            name="jdbc/default-ds" 
+>	            url="jdbc:mysql://localhost/scoutmaster?sessionVariables=storage_engine=InnoDB" 
+>	            />
+>	
+>		</GlobalNamingResources>
+
+#context.xml
+Your context.xml file needs to be copied to the the tomcat engine directory (Catalina/localhost) and renamed scoutmaster.xml (or what ever you webapp name is).
+
+On my system tomcat is installed to:
+
+`~/apps/apache-tomcat-8.0.9`
+
+As such my scoutmaster.xml file should be located at:
+
+`~/apps/apache-tomcat-8.0.9/conf/Catalina/localhost/scoutmaster.xml`
+
+Determine the docBase attribute of the Context element is a little tricker. Eclipse essentially dynamically creates the webapp in a temp folder (which can change if you delete and create a new debug server instance). To determine the docBase you need to switch to the Debug perspective in Eclipse and open the Servers view. 
+Double click your Tomcat instance in the Server view and an "Overview' page will open for the Tomcat instance. You should see a setting for the 'Server Path' which will look something like:
+
+`.metadata/.plugins/org.eclipse.wst.server.core/tmp0`
+
+Set the docBase attibute to the above path as follows:
+
+
+The contents of my scoutmaster.xml file are:
+
+
+>		<?xml version="1.0" encoding="UTF-8"?>		
+>		<Context antiJARLocking="true" 
+>		        docBase=".metadata/.plugins/org.eclipse.wst.server.core/tmp0" 
+>		        path="/scoutmaster" 
+>		        reloadable="true" 
+>		        source="org.eclipse.jst.jee.server:scoutmaster">
+>		    <ResourceLink global="jdbc/scoutmaster-ds" name="jdbc/default-ds" type="javax.sql.DataSource"/>
+>		</Context>
+
+
 
 #running multiple scoutmaster instances
 Running multiple scoutmaster instances is actually fairly easy. You need to deploy multiple copies of the scoutmaster.war (each war file must have a different name) and then you need to create an individual Resource in the GlobalNamingResource section of server.xml file as above. Each resource needs to point to a different schema.
@@ -154,7 +226,13 @@ The above assumes that the mysql schema name is 'scoutmastertest'.
 ## diagnosing errors
 [ContextListener] javax.naming.NameNotFoundException: Name [jdbc/default-ds] is not bound in this Context. Unable to find [jdbc].
 
-If you get a 'NameNotFoundException' with a Name of [jdbc/default-ds] then tomcat can't find the GlobalNamingResource in server.xml. Check that you have created the resource and that its name attribute is: jdbc/default-ds
+If you get a 'NameNotFoundException' with a Name of [jdbc/default-ds] then tomcat can't find the GlobalNamingResource in server.xml. 
+
+If this occurs when debugging or running scoutmaster from within Eclipse then you have probably edit the wrong server.xml file. When you create a Tomcat server instance within Eclipse it creates a Eclipse project called 'Servers'. Under the project you will find one or more Tomcat server instances. Open the one you are using and edit the server.xml file. Simply insert our standard Resource tag in the GlobalNamingResource of this server.xml and you should now be able to debug scoutmaster.
+
+If thats not your problem then:
+
+Check that you have created the resource and that its name attribute is: jdbc/default-ds
 
 e.g.
     
