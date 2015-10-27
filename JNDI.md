@@ -4,13 +4,32 @@ The reason that JNDI is was used is that we wanted to have the mysql username, p
 
 The documentation on JNDI is not very helpful so these few notes may help.
 
-JNDI is referenced from two locations in scoutmaster.
+JNDI is referenced in two was within scoutmaster.
 
-1) WEB-INF/classes/META-INF/persistence.xml
+1) Java Persistance API (JPA)
 
-This used by all of the database access code with the exception of liquibase.
+Scoutmaster uses JPA as its sole means of database access with the exception of database upgrades which are handled by liquibase.
 
-2) au.org.scoutmaster.application.ContextListener.java
+JPA configuration is stored in persistence.xml.
+
+```
+	<persistence-unit name="scoutmaster" transaction-type="RESOURCE_LOCAL">
+		<provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
+		<non-jta-data-source>java:comp/env/jdbc/scoutmaster-ds</non-jta-data-source>
+```
+
+Deployed Location: WEB-INF/classes/META-INF/persistence.xml
+
+Development Location: src/main/resources/META-INF/persistence.xml
+
+
+2) Liquibase
+
+Scoutmaster uses Liquibase to create an initial schema as well as any required db upgrades.
+
+Liquibase bypasses JPA and directly access the database via JNDI.
+
+au.org.scoutmaster.application.ContextListener.java
 
 This is used by liquibase as it needs direct (jdbc) access to the database and hence can't use JPA. Liquibase is solely responsible for database upgrades. Liquibase runs each time scoutmaster is started and checks that the database has been fully upgraded before letting scoutmaster start.
 
@@ -25,7 +44,10 @@ The configuration files required to enable liquibase and JPA to access the scout
 
 ##context.xml
 
-Location: /var/lib/tomcat8/webapps/scoutmaster/META-INF/context.xml
+Deployed Location: /var/lib/tomcat8/webapps/scoutmaster/META-INF/context.xml
+
+Development Location: src/main/webapp/META-INF/context.xml
+
 >     
 **Note:** When the war is installed, tomcat copies the context.xml file to:
 
@@ -251,7 +273,6 @@ should contain
                      type="javax.sql.DataSource" 
                      url="jdbc:mysql://localhost/<dbname>?sessionVariables=storage_engine=InnoDB" 
                      />
-
 
 
 
