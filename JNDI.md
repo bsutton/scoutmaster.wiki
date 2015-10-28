@@ -76,6 +76,8 @@ The server.xml has a section GlobalNamingResource which has the actual JNDI Reso
 ##GlobalNamingResource
 The 'name' attribute of the GlobalNamingResource must match the 'global' attribute from the above context.xml.
 
+```
+      <!-- Scoutmaster jndi resource -->
       <Resource auth="Container" 
                  name="jdbc/default-ds" 
                  driverClassName="com.mysql.jdbc.Driver" 
@@ -85,6 +87,7 @@ The 'name' attribute of the GlobalNamingResource must match the 'global' attribu
                  type="javax.sql.DataSource" 
                  url="jdbc:mysql://localhost/<dbname>?sessionVariables=storage_engine=InnoDB" 
                  />
+```
 
 The entries `<dbusername> <dbpassword> <dbname>` are place holders in the above example. They need to be replaced with the actual database username, password and schema name.
 
@@ -153,26 +156,30 @@ And my server.xml file is located at:
 
 `~/workspaces/scoutmaster/Servers/Tomcat v8.0 Server at localhost-config/server.xml`
 
+```
 The contents of my GlobalNamingResources server.xml file is:
 
->		<GlobalNamingResources>
->		<!-- Editable user database that can also be used by
->         UserDatabaseRealm to authenticate users
->    	-->
+<GlobalNamingResources>
+	<!-- Editable user database that can also be used by
+         UserDatabaseRealm to authenticate users
+    	-->
 
->		<Resource auth="Container" description="User database that can be updated and saved" factory="org.apache.catalina.users.MemoryUserDatabaseFactory" name="UserDatabase" pathname="conf/tomcat-users.xml" type="org.apache.catalina.UserDatabase"/>
->	
->     <Resource auth="Container"   
->	            driverClassName="com.mysql.jdbc.Driver" 
->	            username="A USERNAME"
->	            password="A PASSWORD" 
->	            maxActive="40" maxIdle="4" 
->	            type="javax.sql.DataSource" 
->	            name="jdbc/default-ds" 
->	            url="jdbc:mysql://localhost/scoutmaster?sessionVariables=storage_engine=InnoDB" 
->	            />
->	
->		</GlobalNamingResources>
+     <Resource auth="Container" description="User database that can be updated and saved"
+            factory="org.apache.catalina.users.MemoryUserDatabaseFactory" name="UserDatabase"
+            pathname="conf/tomcat-users.xml" type="org.apache.catalina.UserDatabase"/>
+	
+     <Resource auth="Container"   
+	            driverClassName="com.mysql.jdbc.Driver" 
+	            username="A USERNAME"
+	            password="A PASSWORD" 
+	            maxActive="40" maxIdle="4" 
+	            type="javax.sql.DataSource" 
+	            name="jdbc/default-ds" 
+	            url="jdbc:mysql://localhost/scoutmaster?sessionVariables=storage_engine=InnoDB" 
+	            />
+	
+</GlobalNamingResources>
+```
 
 #context.xml
 Your context.xml file needs to be copied to the the tomcat engine directory (Catalina/localhost) and renamed scoutmaster.xml (or what ever you webapp name is).
