@@ -49,7 +49,7 @@ Deployed Location: /var/lib/tomcat8/webapps/scoutmaster/META-INF/context.xml
 Development Location: src/main/webapp/META-INF/context.xml
 
 >     
-**Note:** When the war is installed, tomcat copies the context.xml file to:
+**Note:** When the war is installed, tomcat copies the context.xml contained in the war file to:
 
 /var/lib/tomcat8/conf/Catalina/localhost/scoutmaster.xml
 
@@ -70,7 +70,7 @@ e.g. If persistence.xml contains **'java:comp/env/jdbc/scoutmaster-ds'** then th
 The ResourceLink purely exists to point JNDI at the GlobalNamingResource located in server.xml.
 The 'global' attribute provides the name of the GlobalNamingResource found in server.xml.
 
-##server.xml
+##server.xml (/var/lib/tomcat8/conf)
 The server.xml has a section GlobalNamingResource which has the actual JNDI Resource definition:
 
 ##GlobalNamingResource
@@ -280,7 +280,6 @@ should contain
                      type="javax.sql.DataSource" 
                      url="jdbc:mysql://localhost/<dbname>?sessionVariables=storage_engine=InnoDB" 
                      />
-
 
 
 
