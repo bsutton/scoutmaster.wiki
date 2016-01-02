@@ -2,7 +2,7 @@
 
 Scoutmaster is a free application designed to help you run your local Scout or Girl Guide group.
 
-And yes its completely free as well as advertising and spam free.
+And yes its completely free, as well as advertising and spam free.
 
 The only communications that you will get from the Scoutmaster team (that's me) are notifications of any outages and announcements of new releases.
 
@@ -10,7 +10,7 @@ The only communications that you will get from the Scoutmaster team (that's me) 
 
 For a couple of years I ran the local Scout group and was frustrated with the tools available to run a Scout Group. 
 
-I'm a great believer in what scouting is about and what it can do for youth. With twenty plus years in the IT industry I wanted to contribute something to the scouting movement, couple that desire with my frustration of current software on offer and Scoutmaster was born.
+I'm a great believer in what scouting is about and what it can do for youth. With twenty plus years in the IT industry, I wanted to contribute something to the scouting movement, couple that desire with my frustration of current software on offer and Scoutmaster was born.
 
 Scoutmaster is and will always be free. 
 
