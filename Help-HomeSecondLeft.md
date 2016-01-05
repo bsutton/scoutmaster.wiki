@@ -35,9 +35,7 @@ You don't need to be technical to get involved, we need all sorts of help such a
 * Testing new Scoutmaster releases
 * Developers (java/tomcat/mysql/jpa/jasper reports)
 
-
-
-
+So if you want to get involved or just see our secret source, come over to the darkside and visit us on github: https://github.com/bsutton/scoutmaster
 
 
 
