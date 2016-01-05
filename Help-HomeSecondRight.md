@@ -1,5 +1,4 @@
 # Features
-
 * Manage Contacts
 * Send Single or Bulk Emails
 * Send bulk SMS (Text) Messages (requires a Click A Tell account).
