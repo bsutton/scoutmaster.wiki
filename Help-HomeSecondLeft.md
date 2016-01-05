@@ -11,7 +11,7 @@ Because Scoutmaster intrinsically understands a Scout/Guide group it is able to 
 But the only way to find out is go an try it for yourself. 
 
 ## How do I sign up and what does it cost?
-Well Scoutmaster is free, so it cost nothing. We don't ask you for your credit card just the details require to run your scout group such as:
+Well Scoutmaster is free, so it cost nothing. We don't ask you for your credit card just the details required to run your scout group such as:
 * Your Name and email address
 * Group Name
 * Group Type (Guides/Scouts)
