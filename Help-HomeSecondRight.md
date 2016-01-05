@@ -1,4 +1,4 @@
-## Features:
+# Features
 
 * Manage Contacts
 * Send Single or Bulk Emails
