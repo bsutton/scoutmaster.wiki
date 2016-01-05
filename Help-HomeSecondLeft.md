@@ -8,7 +8,7 @@ Scoutmaster understands the structure of a Scout/Guide group. It understands tha
 
 Because Scoutmaster intrinsically understands a Scout/Guide group it is able to simplify many actions that would be more complex in a generic contact or group management system.
 
-But the only way to find out is go an try it for yourself. 
+But the only way to find out is go and try it for yourself. 
 
 ## How do I sign up and what does it cost?
 Well Scoutmaster is free, so it cost nothing. We don't ask you for your credit card just the details required to run your scout group such as:
