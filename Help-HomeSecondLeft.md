@@ -21,7 +21,7 @@ We will send you a confirmation email as we need to ensure you are a real person
 
 To sign up click the 'Free Account' button in the top right hand corner of this page.
 
-#How can I help make Scoutmaster better
+#How can I help make Scoutmaster better?
 
 Scoutmaster is developed by a very small group of volunteers (just me at this stage) and we would love you to get involved.
 
