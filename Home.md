@@ -1,14 +1,23 @@
 CRM for running a local Scout Group
 
-Scout Master is design to allow a local Group Leader, Group Council and the Group Committee to easily manage a Scout Group.
+Scoutmaster is design to allow a local Group Leader, Group Council and the Group Committee to easily manage a Scout or Girl Guides Group.
 
-Scout Master is NOT a tool to publish a web site, you can use the likes of Drupal to do that.
+##  Free Hosting
+Scoutmaster is now offering free hosting to Scout and Girl Guide Groups.
 
-Scout Master is squarely focused on management activities within a Scout Group.
+You can now sign up at: 
+https://scoutmaster.heidelbergscouts.org.au
 
-We need your help in making ScoutMaster great.
+Its free and no strings attached.
 
-ScoutMaster is built using the following technologies:
+
+Scoutmaster is NOT a tool to publish a web site, you can use the likes of Drupal to do that.
+
+Scoutmaster is squarely focused on management activities within a Scout or Girl Guides Group.
+
+We need your help in making Scoutmaster great.
+
+Scoutmaster is built using the following technologies:
 * Eclipse Juno
 * Java 7
 * Tomcat 7
@@ -25,8 +34,8 @@ If you want to get involved clone the repo and start hacking.
 You should read the [Contributing](wiki/Contributing) page for details on the standards for commit code.
 
 Things to remember:
-The aim of ScoutMaster is to build a simple to use interface that NON-TECHNICAL end users can utilize.
-We expect ScoutMaster to be used by every individual in a group from the Group Leader down to Youth Members and Parents. Many of these users will be highly non-technical and will receive little or no training, so simplicity is essential.
+The aim of Scoutmaster is to build a simple to use interface that NON-TECHNICAL end users can utilize.
+We expect Scoutmaster to be used by every individual in a group from the Group Leader down to Youth Members and Parents. Many of these users will be highly non-technical and will receive little or no training, so simplicity is essential.
 
 At this point I see the road map as follows:
 
